@@ -51,7 +51,7 @@ body{
 }
 .brand{font-weight:700; font-size:15px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .exit{
-  border:0; background:var(--warn); color:#fff; font:inherit; font-size:14px; font-weight:700;
+  border:0; background:#a8442f; color:#fff; font:inherit; font-size:14px; font-weight:700;
   padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
 }
 main{max-width:640px; margin:0 auto; padding:20px 16px 48px}
@@ -159,13 +159,13 @@ ul.chk li.done .txt{font-weight:700}
   <div class="brand">先接住，再處理</div>
   <button class="exit" id="exitBtn" title="立即離開並跳到 Google">快速離開</button>
 </header>
-<main id="app" aria-live="polite"></main>
+<main id="app"></main>
 
 <script>
 (function(){
 "use strict";
 
-/* ===== 求助資源（2026 年 10 月查核） ===== */
+/* ===== 求助資源（2026 年 12 月查核；Web547 的內容這次讀不到，沿用 10 月查核結果） ===== */
 var RES = {
   r110:{name:"110 報案",desc:"警察機關，24 小時",tel:"110"},
   r119:{name:"119",desc:"有自傷行為或受傷時",tel:"119"},
@@ -173,7 +173,7 @@ var RES = {
   siarc:{name:"衛福部 性影像處理中心",desc:"諮詢專線 9:00–22:00 全年無休；線上申訴 24 小時可填，申請平台下架",tel:"0266057373",telLabel:"撥打",url:"https://siarc.mohw.gov.tw/",urlLabel:"申訴"},
   siarcChat:{name:"性影像處理中心 文字諮詢",desc:"9:00–22:00，不想講電話時可用",url:"https://siarc.mohw.gov.tw/consult.php",urlLabel:"開啟"},
   tid:{name:"Take It Down",desc:"未滿 18 歲時拍攝的影像適用。在自己裝置產生影像辨識碼，影像本身不上傳，供合作平台攔截。需要孩子手上有這份影像",url:"https://takeitdown.ncmec.org/",urlLabel:"開啟"},
-  w885:{name:"Web885 網路諮詢熱線",desc:"台灣展翅協會，孩子或家長都可以諮詢",url:"https://www.web885.org.tw/",urlLabel:"開啟"},
+  w885:{name:"Web885 網路諮詢熱線",desc:"台灣展翅協會，孩子或家長都可以諮詢。專人線上回覆：週一至週五 9:00–17:30",url:"https://www.web885.org.tw/",urlLabel:"開啟"},
   w547:{name:"Web547 網路檢舉熱線",desc:"台灣展翅協會，檢舉兒少性影像內容",url:"https://www.web547.org.tw/",urlLabel:"檢舉"},
   r1925:{name:"1925 安心專線",desc:"24 小時心理支持，家長與孩子都可撥打",tel:"1925"},
   laf:{name:"法律扶助基金會",desc:"法律諮詢與扶助；手機請撥 02-412-8518",tel:"024128518",telLabel:"撥打"}
@@ -643,7 +643,7 @@ var N = {
              "孩子問到你的私事，例如「你幾歲第一次……」：「這是我的隱私，就像你也有不想講的事。」不用勉強回答。"]},
       {h:"喜歡的人與交往",
        p:["孩子喜歡的人可能是異性，也可能是同性。談的時候用「喜歡的人」「交往的對象」，不要預設是女朋友。",
-          "要讓孩子知道兩件事：交往中任何一方說不要，就要停下來；對方傳來裸照或要求你傳，你都可以拒絕，也可以跟大人說。"]},
+          "要讓孩子知道兩件事：交往中任何一方說不要，就要停下來；對方傳來性影像或要求你傳，你都可以拒絕，也可以跟大人說。"]},
       {h:"法律上要讓孩子知道的",
        p:["未滿 18 歲的人的性影像，法律保護得很嚴格。依《兒童及少年性剝削防制條例》："],
        list:["拍攝、製造兒少的性影像，處 1 年以上 7 年以下有期徒刑（第 36 條）",
@@ -1061,7 +1061,7 @@ function render(id){
       '<button class="btn ghost" data-act="restart">回首頁</button></div>';
   }
 
-  h += '<p class="foot">資源資訊查核：2026 年 10 月<br>本指引為一般性資訊，不取代專業人員的個別評估<br>性誘騙警訊與溝通技巧參考：Bravehearts, Parents &amp; Carers Guide, 10th ed.（2025）；五階段原出自 Winters &amp; Jeglic（2022）。內容由作者改寫，並依台灣情境調整，非官方翻譯<br>© 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。</p>';
+  h += '<p class="foot">資源資訊查核：2026 年 12 月<br>本指引為一般性資訊，不取代專業人員的個別評估<br>性誘騙警訊與溝通技巧參考：Bravehearts, Parents &amp; Carers Guide, 10th ed.（2025）；五階段原出自 Winters &amp; Jeglic（2022）。內容由作者改寫，並依台灣情境調整，非官方翻譯<br>© 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。</p>';
   app.innerHTML = h;
   if(n.type === "groom") updateSum();
   var first = app.querySelector("h1,h2");
@@ -1088,6 +1088,17 @@ app.addEventListener("change", function(e){
     c.closest("li").classList.toggle("done", c.checked);
     if(c.dataset.sign) updateSum();
   }
+});
+
+/* 列印或存成 PDF 時，把收合的段落全部展開，印完再收回去 */
+var printOpened = [];
+window.addEventListener("beforeprint", function(){
+  printOpened = Array.prototype.slice.call(app.querySelectorAll("details:not([open])"));
+  printOpened.forEach(function(d){ d.open = true; });
+});
+window.addEventListener("afterprint", function(){
+  printOpened.forEach(function(d){ d.open = false; });
+  printOpened = [];
 });
 
 document.getElementById("exitBtn").addEventListener("click", function(){

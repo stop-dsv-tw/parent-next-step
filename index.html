@@ -317,6 +317,13 @@ var N = {
   holder:{
     type:"plan", tag:"行動指引", title:"孩子手機裡有別人的性影像，或孩子轉傳過",
     lead:"影像中的孩子是被害人。你們的檢舉，能讓這份影像更快被下架。",
+    say:[
+      "這件事我們一起處理，你先跟我說實話。",
+      "從現在開始，先不要再傳給任何人。",
+      "別人傳給你，收到不是你的錯。",
+      "如果你傳出去過，影像裡的那個人會因此再受一次傷。我們一起想怎麼補救。"
+    ],
+    sayAvoid:"先別說：「大家都在傳，沒什麼。」「趕快刪掉就沒事了。」「你怎麼做這種事？」前兩句會讓孩子以為沒有人受傷，最後一句會讓孩子不敢說實話。",
     todo:[
       ["先了解來源","誰傳的、在哪個群組、影像中的人孩子是否認識、孩子有沒有再傳給別人。"],
       ["立即停止轉傳","不要傳給老師或其他家長「求證」，轉傳本身就可能構成散布。"],
@@ -939,7 +946,7 @@ function render(id){
       '<div class="card"><span class="step-tag">'+esc(n.tag)+'</span><h2>'+esc(n.title)+'</h2><p class="lead">'+esc(n.lead)+'</p></div>';
 
     h += '<div class="say"><h3>第一句話，可以這樣說</h3><ul>';
-    SAY_CORE.forEach(function(s){ h += '<li>「'+esc(s)+'」</li>'; });
+    (n.say||SAY_CORE).forEach(function(s){ h += '<li>「'+esc(s)+'」</li>'; });
     h += '</ul><p class="avoid">'+esc(n.sayAvoid||SAY_AVOID)+'</p></div>';
 
     h += '<div class="card"><h3>現在就做（完成一項勾一項）</h3><ol class="todo">';
